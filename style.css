@@ -156,3 +156,9 @@ body.opened .credit{animation:fadeIn 1.6s ease 4.4s forwards}
 /* One screen only: never scroll; the content is scaled to fit by script.js */
 html,body{height:100%;overflow:hidden}
 .col{transform-origin:center center}
+
+/* Petals on the dark invitation page: fixed behind the text, brighter colours so they show on wine */
+.petals.inner{position:fixed;inset:0;z-index:1;pointer-events:none}
+.petals.inner .petal{opacity:.8}
+.petals.inner .petal.r{background:linear-gradient(135deg,#e2607f,#b02a4d)}
+.petals.inner .petal.p{background:linear-gradient(135deg,#f6d6d4,#e3aeb0)}

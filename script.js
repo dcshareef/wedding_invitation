@@ -34,9 +34,20 @@ function fitNames() {
   const max = Math.min(window.innerWidth - 56, 540);
   if (el.scrollWidth > max) el.style.fontSize = (base * max / el.scrollWidth) + "px";
 }
-fitNames();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
-window.addEventListener("resize", fitNames);
+/* Scale the whole block down if it is taller than the screen, so nothing scrolls */
+function fitPage() {
+  const page = $("page"), col = document.querySelector(".col");
+  col.style.transform = "none";
+  const cs = getComputedStyle(page);
+  const avail = page.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const s = Math.min(1, avail / col.offsetHeight);
+  col.style.transform = s < 1 ? `scale(${s})` : "none";
+}
+function layout() { fitNames(); fitPage(); }
+layout();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+window.addEventListener("resize", layout);
+window.addEventListener("orientationchange", layout);
 
 /* Sparkles: float upward */
 const sk = $("spark");
@@ -57,16 +68,27 @@ mute.addEventListener("click", () => {
   else { bgm.pause(); mute.classList.remove("playing"); }
 });
 
-/* Falling petals */
-const box = $("petals"), kinds = ["r","r","r","p","p","g"];
-for (let i = 0; i < 28; i++) {
-  const p = document.createElement("div"), s = 9 + Math.random() * 15;
-  p.className = "petal " + kinds[Math.floor(Math.random() * kinds.length)];
-  p.style.cssText = `left:${Math.random()*100}%;width:${s}px;height:${s*.65}px;` +
-    `animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*18}s;` +
-    `--dx:${(Math.random()-.5)*160}px;--rot:${360+Math.random()*540}deg`;
-  box.appendChild(p);
+/* Falling petals: on the cover and on the invitation page */
+function makePetals(box, count) {
+  const kinds = ["r","r","r","p","p","g"];
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement("div"), s = 9 + Math.random() * 15;
+    p.className = "petal " + kinds[Math.floor(Math.random() * kinds.length)];
+    p.style.cssText = `left:${Math.random()*100}%;width:${s}px;height:${s*.65}px;` +
+      `animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*18}s;` +
+      `--dx:${(Math.random()-.5)*160}px;--rot:${360+Math.random()*540}deg`;
+    box.appendChild(p);
+  }
 }
+makePetals($("petals"), 28);
+let petalBox = $("petals2");
+if (!petalBox) {                       // works even if index.html was not updated
+  petalBox = document.createElement("div");
+  petalBox.className = "petals inner";
+  petalBox.id = "petals2";
+  $("page").prepend(petalBox);
+}
+makePetals(petalBox, 22);
 
 /* Open envelope */
 $("env").addEventListener("click", () => {
