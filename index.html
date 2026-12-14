@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Najeer &amp; Jumana · Wedding Reception</title>
+<meta name="description" content="Sunday, 13 December 2026 · 6 – 9 pm">
+<meta name="theme-color" content="#5c0f1f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Najeer &amp; Jumana · Wedding Reception">
+<meta property="og:description" content="Sunday, 13 December 2026 · 6 – 9 pm">
+<!-- Replace with your full URL; image must be 1200x630 JPG -->
+<meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Great+Vibes&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<div class="cover" id="cover">
+  <p class="small">You are warmly invited</p>
+  <h1 id="coverNames">Najeer &amp; Jumana</h1>
+  <button class="env" id="env" aria-label="Open the invitation">
+    <div class="env-body"></div><div class="env-bottom"></div>
+    <div class="flap"></div>
+    <div class="seal"><span id="sealTxt">G<i>&amp;</i>B</span></div>
+  </button>
+  <p class="tap">Tap to open</p>
+  <p class="sub" id="coverSub"></p>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="corner" viewBox="0 0 44 44"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 40V14C3 7.500 7.500 3 14 3H40"/><path d="M10 32C10 19 19 10 32 10" opacity=".75"/><path d="M3 14C9 14 14 9 14 3" opacity=".6"/><circle cx="16" cy="16" r="2" fill="currentColor"/></g></symbol></svg>
+<div id="page">
+  <div class="spark" id="spark" aria-hidden="true"></div>
+  <div class="frame"></div>
+  <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+  <svg class="cn bl"><use href="#corner"/></svg><svg class="cn br"><use href="#corner"/></svg>
+  <button class="mute" id="mute" type="button" aria-label="Toggle music">
+    <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>
+    <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>
+  </button>
+  <div class="col">
+    <p class="bism" id="bism" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <div class="mono" id="mono"></div>
+    <p class="evt" id="eventName"></p>
+    <h2 class="names" id="names"></h2>
+    <div class="card"><p id="blurb"></p></div>
+    <div class="dt">
+      <span class="side" id="wd"></span>
+      <div class="mid"><b id="dd"></b><small id="my"></small></div>
+      <span class="side" id="tm"></span>
+    </div>
+    <p class="place" id="place"></p>
+    <div class="btns">
+      <a class="pill gold" id="map" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>Location</a>
+      <button class="pill" id="cal" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.500" y="5" width="17" height="15" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg>Add to calendar</button>
+    </div>
+    <a class="rsvp" id="rsvp" target="_blank" rel="noopener" hidden>Confirm your attendance on WhatsApp</a>
+  </div>
+  <p class="credit" id="credit"></p>
+</div>
+<audio id="bgm" loop preload="none"></audio>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
