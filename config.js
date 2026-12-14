@@ -4,11 +4,11 @@
    comes from here. Do not type text into index.html.
    ===================================================== */
 const INVITE = {
-  groom: "Najeer",
-  bride: "Jumana",
+  groom: "Aslakh KA",
+  bride: "Mariyammath Hashima",
   event: "Wedding Reception",
-  startISO: "2026-12-13T18:00:00+05:30",
-  endISO:   "2026-12-13T21:00:00+05:30",
+  startISO: "2026-12-19T18:00:00+05:30",
+  endISO:   "2026-12-19T21:00:00+05:30",
   venue: "Venue Name",
   address: "Town, District",
   mapUrl: "https://maps.google.com/?q=Venue+Name",
