@@ -61,8 +61,8 @@ body.locked{overflow:hidden}
 .sub{margin-top:1.6rem;font-family:var(--caps);font-size:.76rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
 
 /* ---------- invitation page ---------- */
-#page{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:4rem 1.5rem 5.2rem;text-align:center;color:#f3dfc1;opacity:0;visibility:hidden;transition:opacity 1.4s ease;
+#page{position:relative;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:3.2rem 1.2rem 3.6rem;text-align:center;color:#f3dfc1;opacity:0;visibility:hidden;transition:opacity 1.4s ease;
   background:
    repeating-linear-gradient(45deg,rgba(192,160,90,.065) 0 1px,transparent 1px 40px),
    repeating-linear-gradient(-45deg,rgba(192,160,90,.065) 0 1px,transparent 1px 40px),
@@ -152,3 +152,7 @@ body.opened .credit{animation:fadeIn 1.6s ease 4.4s forwards}
   .credit{opacity:.8}
   body.opened .credit{animation:none}
 }
+
+/* One screen only: never scroll; the content is scaled to fit by script.js */
+html,body{height:100%;overflow:hidden}
+.col{transform-origin:center center}
