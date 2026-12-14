@@ -26,6 +26,18 @@ if (INVITE.whatsapp) { const r=$("rsvp"); r.hidden=false;
   r.href = `https://wa.me/${INVITE.whatsapp}?text=` + encodeURIComponent(`Hello, I will be attending the ${INVITE.event} of ${G} & ${B} on ${dShort}.`); }
 $("credit").textContent = INVITE.musicCredit ? "♫ " + INVITE.musicCredit : "";
 
+/* Keep the names on one line: shrink the font only if the names are too wide */
+function fitNames() {
+  const el = $("names");
+  const base = Math.min(Math.max(window.innerWidth * 0.11, 40), 61.6);
+  el.style.fontSize = base + "px";
+  const max = Math.min(window.innerWidth - 56, 540);
+  if (el.scrollWidth > max) el.style.fontSize = (base * max / el.scrollWidth) + "px";
+}
+fitNames();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
+window.addEventListener("resize", fitNames);
+
 /* Sparkles: float upward */
 const sk = $("spark");
 for (let i = 0; i < 46; i++) {
